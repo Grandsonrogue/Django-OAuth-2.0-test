@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Личный кабинет
+{% endblock %}
+
+{% block content %}
+  <main class="profile-container">
+    <h1>{{ user.username|upper }}</h1>
+
+    {% if social_account %}
+      <img src="{{ social_account.extra_data.picture }}" alt="Аватарка пользователя" />
+      <p>Email: {{ social_account.extra_data.email }}</p>
+      <p>Имя: {{ social_account.extra_data.first_name }}</p>
+      <p>Фамилия: {{ social_account.extra_data.last_name }}</p>
+    {% endif %}
+
+    <p>Дата регистрации: {{ user.date_joined|date:'Y-m-d' }}</p>
+    <p>Последний вход: {{ user.last_login|date:'Y-m-d H:i:s' }}</p>
+
+    {% if not user.social_auth.all %}
+      <section class="auth-container">
+        <h2>Вход через социальные сети</h2>
+        <div class="social-buttons">
+          <a href="{% url 'social:begin' 'google-oauth2' %}" class="btn google">Войти через Google</a>
+          <a href="{% url 'social:begin' 'vk-oauth2' %}" class="btn vk">Войти через ВКонтакте</a>
+          <a href="#" class="btn yandex">Войти через Яндекс</a>
+          <a href="#" class="btn github">Войти через GitHub</a>
+          <a href="#" class="btn instagram">Войти через Instagram</a>
+          <a href="#" class="btn telegram">Войти через Telegram</a>
+        </div>
+      </section>
+    {% endif %}
+  </main>
+{% endblock %}

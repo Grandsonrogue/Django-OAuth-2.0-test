@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мой Блог</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li>
+            <a href="/">Главная</a>
+          </li>
+          <li>
+            <a href="{% url 'blog:about' %}">Обо мне</a>
+          </li>
+          <li>
+            {% if user.is_authenticated %}
+              <a href="{% url 'users:profile' %}">{{ user.username|capfirst }}</a>
+            {% endif %}
+          </li>
+          <li>
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'users:logout' %}">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+              </form>
+            {% else %}
+              <a href="{% url 'users:login' %}" class="login-btn">Войти</a>
+            {% endif %}
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>
+        {% block title %}
+          Мой Блог
+        {% endblock %}
+      </h1>
+
+      {% block content %}
+
+      {% endblock %}
+    </main>
+
+    <footer>
+      <p>❤️ Все права защищены</p>
+    </footer>
+  </body>
+</html>
