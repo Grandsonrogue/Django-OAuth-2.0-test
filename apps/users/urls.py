@@ -1,0 +1,14 @@
+from django.urls import path
+
+from . import views
+
+app_name = 'users'
+
+urlpatterns = [
+    path('login/', views.LoginUser.as_view(), name='login'),
+    path('logout/', views.LogoutUser.as_view(), name='logout'),
+    path('profile/', views.ProfileView.as_view(), name='profile'),
+    path("register/", views.RegisterView.as_view(), name="register"),
+    path("social-auth/", views.SocialAuthView.as_view(), name="social_auth"),
+    
+]
