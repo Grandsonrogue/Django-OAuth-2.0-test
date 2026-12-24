@@ -18,18 +18,41 @@
     <p>Дата регистрации: {{ user.date_joined|date:'Y-m-d' }}</p>
     <p>Последний вход: {{ user.last_login|date:'Y-m-d H:i:s' }}</p>
 
-    {% if not user.social_auth.all %}
-      <section class="auth-container">
-        <h2>Вход через социальные сети</h2>
-        <div class="social-buttons">
-          <a href="{% url 'social:begin' 'google-oauth2' %}" class="btn google">Войти через Google</a>
-          <a href="{% url 'social:begin' 'vk-oauth2' %}" class="btn vk">Войти через ВКонтакте</a>
-          <a href="#" class="btn yandex">Войти через Яндекс</a>
-          <a href="#" class="btn github">Войти через GitHub</a>
-          <a href="#" class="btn instagram">Войти через Instagram</a>
-          <a href="#" class="btn telegram">Войти через Telegram</a>
-        </div>
-      </section>
-    {% endif %}
+{% if not user.social_auth.all %}
+  <section class="auth-container">
+    <h2>Вход через соцсети</h2>
+    <div class="social-buttons">
+      <form method="post" action="{% url 'social:begin' 'google-oauth2' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn google">Войти через Google</button>
+      </form>
+
+      <form method="post" action="{% url 'social:begin' 'vk-oauth2' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn vk">Войти через ВКонтакте</button>
+      </form>
+
+      <form method="post" action="#">
+        {% csrf_token %}
+        <button type="submit" class="btn yandex">Войти через Яндекс</button>
+      </form>
+
+      <form method="post" action="#">
+        {% csrf_token %}
+        <button type="submit" class="btn github">Войти через GitHub</button>
+      </form>
+
+      <form method="post" action="#">
+        {% csrf_token %}
+        <button type="submit" class="btn instagram">Войти через Instagram</button>
+      </form>
+
+      <form method="post" action="#">
+        {% csrf_token %}
+        <button type="submit" class="btn telegram">Войти через Telegram</button>
+      </form>
+    </div>
+  </section>
+{% endif %}
   </main>
 {% endblock %}

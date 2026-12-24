@@ -96,6 +96,31 @@ footer {
   opacity: 0.8; /* При наведении кнопка становится чуть прозрачнее */
 }
 
+/* Формы-обёртки кнопок соцсетей */
+.social-buttons form {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+/* Кнопка ведёт себя как старая ссылка .btn */
+.social-buttons .btn {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  font-family: inherit;
+  font-weight: normal;
+  line-height: normal;
+}
+
+/* Глобальный button:hover красит фон в #d32f2f — возвращаем цвет каждой кнопки */
+.social-buttons .btn.google:hover    { background: #dd4b39; }
+.social-buttons .btn.vk:hover        { background: #4a76a8; }
+.social-buttons .btn.yandex:hover    { background: #ffcc00; }
+.social-buttons .btn.github:hover    { background: #333; }
+.social-buttons .btn.instagram:hover { background: #c13584; }
+.social-buttons .btn.telegram:hover  { background: #0088cc; }
+
 /* Контейнер "Обо мне" */
 .about-me {
   max-width: 800px; /* Ограничиваем максимальную ширину */
