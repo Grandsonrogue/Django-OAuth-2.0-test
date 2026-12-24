@@ -37,7 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    ''
+    'social_django',            
+    'apps.blog.apps.BlogConfig',   
+    'apps.users.apps.UsersConfig', 
 ]
 
 MIDDLEWARE = [
@@ -55,13 +57,16 @@ ROOT_URLCONF = 'my_site.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+
+                'social_django.context_processors.backends', 
+                'social_django.context_processors.login_redirect',
             ],
         },
     },
@@ -115,8 +120,51 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
+STATICFILES_DIRS = [BASE_DIR / "static",]
+
+MEDIA_ROOT = [BASE_DIR / 'media']
+
+MEDIA_URL = '/media/'
+
+LOGIN_REDIRECT_URL = 'users:profile'
+
+
+AUTHENTICATION_BACKENDS = (
+
+'social_core.backends.google.GoogleOAuth2',
+
+'social_core.backends.github.GithubOAuth2',
+
+
+
+'django.contrib.auth.backends.ModelBackend',
+
+)
+
+SOCIAL_AUTH_ASSOCIATE_BY_MAIL = True  
+SOCIAL_AUTH_ASSOCIATE_EXISTING = True  
+
+SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE = [  
+    "https://www.googleapis.com/auth/userinfo.profile", 
+    "https://www.googleapis.com/auth/userinfo.email", 
+]
+
+SOCIAL_AUTH_GOOGLE_OAUTH2_EXTRA_DATA = ['picture', 'email', 'first_name', 'last_name'] 
+
+SOCIAL_AUTH_PIPELINE = (  
+    "social_core.pipeline.social_auth.social_details", 
+    "social_core.pipeline.social_auth.social_uid",  
+    "social_core.pipeline.social_auth.auth_allowed",  
+    "social_core.pipeline.social_auth.social_user", 
+    "social_core.pipeline.social_auth.associate_user", 
+    "social_core.pipeline.social_auth.load_extra_data", 
+    "social_core.pipeline.user.user_details",  
+)
+
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = '...'
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '...'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
